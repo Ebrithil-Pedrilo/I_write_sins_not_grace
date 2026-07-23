@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <title>Age of Guthology — Tower Defense</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="game-header">
+    <div>
+      <p class="eyebrow">Protótipo jogável · 2v2 MOBA-TCG</p>
+      <h1>Age of Guthology</h1>
+      <p class="subtitle">Defenda o seu Coração. Derrube o deles.</p>
+    </div>
+    <div class="turn-card" aria-live="polite">
+      <span>Vez de jogar</span>
+      <strong id="active-team">Time Aurora</strong>
+      <small id="active-player">Aurora Carry</small>
+      <small id="turn-number">Rodada 1</small>
+    </div>
+  </header>
+
+  <main class="game-shell">
+    <section class="battle-panel" aria-label="Campo de batalha">
+      <div id="enemy-heart" class="heart-row"></div>
+
+      <div class="lane-labels" aria-hidden="true">
+        <span>Lane Esquerda</span>
+        <span>Lane Direita</span>
+      </div>
+      <div id="board" class="board"></div>
+
+      <div id="ally-heart" class="heart-row"></div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel-card instructions">
+        <p class="panel-kicker">Comando</p>
+        <h2 id="selection-title">Escolha uma unidade</h2>
+        <p id="selection-help">Clique em uma unidade do time ativo. Depois, clique em um slot para mover ou em um alvo para atacar.</p>
+        <div id="tactic-targets" class="tactic-targets" hidden></div>
+        <div class="legend">
+          <span><i class="dot ready"></i> Pode agir</span>
+          <span><i class="dot target"></i> Alvo válido</span>
+          <span><i class="dot spent"></i> Ação usada</span>
+        </div>
+      </section>
+
+      <section class="panel-card controls">
+        <button id="end-turn" class="primary-button" type="button">Encerrar turno</button>
+        <button id="reset-game" class="text-button" type="button">Reiniciar partida</button>
+      </section>
+
+      <section class="panel-card shop-panel">
+        <div class="panel-heading">
+          <div><p class="panel-kicker">Arsenal</p><h2>Itens do warlord</h2></div>
+          <span class="gold-chip">◆ <strong id="gold-value">0</strong></span>
+        </div>
+        <div id="shop" class="shop"></div>
+        <div class="donation-row">
+          <span>Doar ao parceiro</span>
+          <button type="button" data-donate="1">+1</button>
+          <button type="button" data-donate="3">+3</button>
+          <button type="button" data-donate="5">+5</button>
+        </div>
+      </section>
+
+      <section class="panel-card combat-log">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Crônica</p>
+            <h2>Últimas ações</h2>
+          </div>
+          <span class="live-mark">ao vivo</span>
+        </div>
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+    </aside>
+
+    <section class="hand-panel" aria-label="Mão do jogador ativo">
+      <div class="hand-header">
+        <div>
+          <p class="panel-kicker">Mão individual</p>
+          <h2 id="hand-owner">Aurora Carry</h2>
+          <p id="warlord-name"></p>
+        </div>
+        <div class="resource-row">
+          <span class="mana-orb">◆ <strong id="mana-value">1/1</strong> Mana</span>
+          <span><strong id="deck-count">16</strong> no deck</span>
+          <span><strong id="hand-count">4</strong> na mão</span>
+        </div>
+      </div>
+      <div id="hand" class="hand"></div>
+      <div id="warlord-card" class="warlord-card"></div>
+      <p class="hand-note">Unidades são jogadas em slots aliados. Táticas globais resolvem ao clicar; táticas de lane ou alvo pedem uma escolha.</p>
+    </section>
+  </main>
+
+  <div id="victory-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <p class="eyebrow">Fim da batalha</p>
+      <h2 id="victory-title">Vitória!</h2>
+      <p id="victory-message"></p>
+      <button id="play-again" class="primary-button" type="button">Jogar novamente</button>
+    </div>
+  </div>
+
+  <script src="./card-data.js"></script>
+  <script src="./balance-data.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./interface.js"></script>
+</body>
+</html>
